@@ -609,6 +609,165 @@
       justify-content: center;
     }
 
+
+    /* ─── Question Grid & Jump Modal ─── */
+    .btn-header-grid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background 150ms, border-color 150ms;
+    }
+    .btn-header-grid:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-focus);
+    }
+    .grid-modal-box {
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px 20px;
+      text-align: left;
+    }
+    .grid-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid-modal-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .grid-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .grid-modal-close:hover {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+    }
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+    }
+    .grid-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grid-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+    .grid-legend-dot.pending {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .grid-legend-dot.correct {
+      background: var(--green);
+    }
+    .grid-legend-dot.wrong {
+      background: var(--red);
+    }
+    .grid-cells-container {
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 7px;
+    }
+    .q-grid-cell {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 120ms, border-color 120ms;
+    }
+    .q-grid-cell:hover {
+      border-color: var(--text-main);
+      transform: translateY(-1px);
+    }
+    .q-grid-cell.cell-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+    .q-grid-cell.cell-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+    .q-grid-cell.cell-pending {
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .prompt-box {
+      max-width: 420px;
+      text-align: center;
+      padding: 24px;
+    }
+    .prompt-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .prompt-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .prompt-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .prompt-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
     /* ─── Mobile ─── */
     @media (max-width: 640px) {
       body {
@@ -708,6 +867,10 @@
         <span class="badge-course">91 ข้อ</span>
       </div>
       <div class="header-stats">
+        <button class="btn-header-grid" type="button" onclick="openGridModal()" title="ดูผังภาพรวมข้อสอบและกระโดดไปข้อที่ต้องการ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>ภาพรวมข้อสอบ</span>
+        </button>
         <span>ทำแล้ว <strong id="stat-answered">0</strong>/<span id="stat-total">91</span></span>
         <div class="progress-bar-container" title="ความคืบหน้า">
           <div class="progress-bar-fill" id="stat-progress-bar"></div>
@@ -769,8 +932,60 @@
   <!-- Bottom Fixed Footer -->
   <footer class="quiz-footer">
     <button class="btn-action" type="button" onclick="resetQuiz()">ทำใหม่ทั้งหมด</button>
+    <button class="btn-action" type="button" onclick="openGridModal()">ภาพรวมข้อสอบ (91 ข้อ)</button>
     <button class="btn-action btn-primary" type="button" onclick="openResultsModal()">ดูสรุปคะแนนรวม</button>
   </footer>
+
+
+  <!-- Question Grid & Jump Modal -->
+  <div class="modal-backdrop" id="modal-grid" role="dialog" aria-modal="true">
+    <div class="modal-box grid-modal-box">
+      <div class="grid-modal-header">
+        <h3 class="grid-modal-title">ภาพรวมและเลือกข้อสอบ (91 ข้อ)</h3>
+        <button class="grid-modal-close" type="button" onclick="closeGridModal()" aria-label="ปิด">&times;</button>
+      </div>
+      <div class="grid-legend">
+        <div class="grid-legend-item">
+          <span class="grid-legend-dot pending"></span>
+          <span>ยังไม่ทำ</span>
+        </div>
+        <div class="grid-legend-item">
+          <span class="grid-legend-dot correct"></span>
+          <span>ตอบถูก</span>
+        </div>
+        <div class="grid-legend-item">
+          <span class="grid-legend-dot wrong"></span>
+          <span>ตอบผิด</span>
+        </div>
+        <div class="grid-legend-item" style="margin-left:auto;">
+          <span>*แตะที่หมายเลขข้อเพื่อกระโดดไปยังข้อนั้น</span>
+        </div>
+      </div>
+      <div class="grid-cells-container">
+        <div class="q-grid" id="q-grid-board">
+          <!-- Injected by script -->
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn-action" type="button" onclick="closeGridModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Prompt Modal -->
+  <div class="modal-backdrop" id="modal-resume-prompt" role="dialog" aria-modal="true">
+    <div class="modal-box prompt-box">
+      <div class="prompt-icon">📝</div>
+      <h3 class="prompt-title">พบข้อมูลการทำข้อสอบที่ค้างไว้</h3>
+      <p class="prompt-desc" id="resume-prompt-desc">
+        คุณเคยทำข้อสอบไว้แล้ว ต้องการทำต่อจากเดิม หรือต้องการเริ่มทำใหม่ทั้งหมด?
+      </p>
+      <div class="prompt-btns">
+        <button class="btn-action" type="button" onclick="handleResumeDecision(false)">เริ่มทำใหม่ทั้งหมด</button>
+        <button class="btn-action btn-primary" type="button" onclick="handleResumeDecision(true)">ทำต่อจากเดิม</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Results Modal -->
   <div class="modal-backdrop" id="modal-summary" role="dialog" aria-modal="true">
@@ -3355,6 +3570,7 @@ print(ans[1][0])`,
         exp.classList.add('show');
       }
 
+      saveQuizProgress();
       updateStatsUI();
     }
 
@@ -3468,7 +3684,78 @@ print(ans[1][0])`,
     }
 
     function resetQuiz() {
-      if (confirm('คุณต้องการรีเซ็ตคำตอบเพื่อเริ่มทำใหม่ทั้งหมดใช่หรือไม่?')) {
+      if (confirm('คุณต้องการรีเซ็ตคำตอบเพื่อเริ่มทำใหม่ทั้งหมดใช่หรือไม่? ข้อมูลที่บันทึกไว้จะถูกล้าง')) {
+        localStorage.removeItem(STORAGE_KEY);
+        quizState.answers = {};
+        quizState.correctCount = 0;
+        quizState.wrongCount = 0;
+        renderQuestions();
+        closeResultsModal();
+        closeGridModal();
+      }
+    }
+
+    document.getElementById('modal-summary').addEventListener('click', function(e) {
+      if (e.target === this) closeResultsModal();
+    });
+    document.getElementById('modal-grid').addEventListener('click', function(e) {
+      if (e.target === this) closeGridModal();
+    });
+
+
+    // ─── LocalStorage & State Persistence ───
+    const STORAGE_KEY = 'COMPROG_QUIZ_SAVE_V1';
+
+    function saveQuizProgress() {
+      try {
+        const payload = {
+          answers: quizState.answers,
+          correctCount: quizState.correctCount,
+          wrongCount: quizState.wrongCount,
+          activeCategory: quizState.activeCategory,
+          timestamp: Date.now()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('Unable to save to localStorage:', e);
+      }
+    }
+
+    function checkSavedProgressOnLoad() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const answeredCount = saved.answers ? Object.keys(saved.answers).length : 0;
+        if (answeredCount > 0) {
+          const promptDesc = document.getElementById('resume-prompt-desc');
+          if (promptDesc) {
+            promptDesc.innerHTML = `คุณทำค้างไว้แล้ว <strong>${answeredCount}</strong> จากทั้งหมด <strong>${QUIZ_DATA.length}</strong> ข้อ<br>ต้องการทำต่อจากเดิม หรือเริ่มทำใหม่ทั้งหมด?`;
+          }
+          document.getElementById('modal-resume-prompt').classList.add('open');
+        }
+      } catch (e) {
+        console.warn('Error reading saved progress:', e);
+      }
+    }
+
+    function handleResumeDecision(shouldResume) {
+      document.getElementById('modal-resume-prompt').classList.remove('open');
+      if (shouldResume) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            quizState.answers = saved.answers || {};
+            quizState.correctCount = saved.correctCount || 0;
+            quizState.wrongCount = saved.wrongCount || 0;
+            renderQuestions();
+          }
+        } catch (e) {
+          console.warn('Error resuming quiz:', e);
+        }
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
         quizState.answers = {};
         quizState.correctCount = 0;
         quizState.wrongCount = 0;
@@ -3476,12 +3763,64 @@ print(ans[1][0])`,
       }
     }
 
-    document.getElementById('modal-summary').addEventListener('click', function(e) {
-      if (e.target === this) closeResultsModal();
-    });
+    // ─── Question Grid & Jump Palette ───
+    function openGridModal() {
+      const board = document.getElementById('q-grid-board');
+      board.innerHTML = '';
+
+      QUIZ_DATA.forEach(q => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'q-grid-cell';
+        cell.textContent = q.id;
+
+        const ans = quizState.answers[q.id];
+        if (ans) {
+          cell.classList.add(ans.isCorrect ? 'cell-correct' : 'cell-wrong');
+          cell.title = `ข้อที่ ${q.id}: ${ans.isCorrect ? 'ตอบถูก' : 'ตอบผิด'}`;
+        } else {
+          cell.classList.add('cell-pending');
+          cell.title = `ข้อที่ ${q.id}: ยังไม่ได้ทำ`;
+        }
+
+        cell.onclick = () => jumpToQuestion(q.id, q.cat);
+        board.appendChild(cell);
+      });
+
+      document.getElementById('modal-grid').classList.add('open');
+    }
+
+    function closeGridModal() {
+      document.getElementById('modal-grid').classList.remove('open');
+    }
+
+    function jumpToQuestion(qId, catKey) {
+      closeGridModal();
+
+      // If active category does not include this question, switch to 'all' or that category
+      if (quizState.activeCategory !== 'all' && quizState.activeCategory !== catKey) {
+        const allBtn = document.querySelector('.tab-btn[onclick*="all"]');
+        filterCategory('all', allBtn);
+      }
+
+      setTimeout(() => {
+        const card = document.getElementById(`card-${qId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.style.transition = 'box-shadow 300ms, transform 300ms';
+          card.style.transform = 'scale(1.02)';
+          card.style.boxShadow = '0 0 0 3px var(--accent)';
+          setTimeout(() => {
+            card.style.transform = '';
+            card.style.boxShadow = '';
+          }, 1200);
+        }
+      }, 80);
+    }
 
     // Initialize
     renderQuestions();
+    checkSavedProgressOnLoad();
   </script>
 </body>
 </html>
