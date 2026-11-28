@@ -3222,19 +3222,19 @@ print(res)`,
           { key: 'D', text: `{'A': 35, 'B': 25, 'C': 45}` },
           { key: 'E', text: `เกิด KeyError` }
         ],
-        answer: 'C',
+        answer: 'B',
         explanation: `
-<p><strong>ข้อ 6 ตอบ C</strong></p>
+<p><strong>ข้อ 6 ตอบ B:</strong> <code>{'A': 45, 'B': 25, 'C': 45}</code></p>
 <p><strong>หลักการ:</strong> คำสั่ง <code>res.get(k, 5)</code> หมายถึง <em>"ให้ดึงค่าของคีย์ k ออกมา แต่ถ้ายังไม่เคยมีคีย์ k อยู่ใน dict ให้คืนค่า Default เป็น 5 แทน"</em></p>
 <p>ไล่การทำงานทีละรอบ:</p>
 <ol>
-  <li><strong>รอบที่ 1 <code>('A', 10)</code>:</strong> ยังไม่มีคีย์ <code>'A'</code> → <code>res.get('A', 5)</code> คืนค่า <code>5</code> → นำมาบวก 10 ได้ <code>15</code> บันทึก <code>res['A'] = 15</code></li>
-  <li><strong>รอบที่ 2 <code>('B', 20)</code>:</strong> ยังไม่มีคีย์ <code>'B'</code> → ได้ default <code>5</code> → นำมาบวก 20 ได้ <code>25</code> บันทึก <code>res['B'] = 25</code></li>
-  <li><strong>รอบที่ 3 <code>('A', 30)</code>:</strong> มีคีย์ <code>'A'</code> อยู่แล้วใน dict (ค่าปัจจุบันคือ <code>15</code>) → <code>res.get('A', 5)</code> คืนค่าจริง <code>15</code> (ไม่ใช้ default 5!) → บวก 30 ได้ <code>45</code> บันทึก <code>res['A'] = 45</code></li>
-  <li><strong>รอบที่ 4 <code>('C', 40)</code>:</strong> ยังไม่มีคีย์ <code>'C'</code> → ได้ default <code>5</code> → นำมาบวก 40 ได้ <code>45</code> บันทึก <code>res['C'] = 45</code></li>
+  <li><strong>รอบที่ 1 <code>('A', 10)</code>:</strong> ยังไม่มีคีย์ <code>'A'</code> → <code>res.get('A', 5)</code> คืนค่า default คือ <code>5</code> → บวก 10 ได้ <code>15</code> บันทึก <code>res['A'] = 15</code></li>
+  <li><strong>รอบที่ 2 <code>('B', 20)</code>:</strong> ยังไม่มีคีย์ <code>'B'</code> → คืนค่า default คือ <code>5</code> → บวก 20 ได้ <code>25</code> บันทึก <code>res['B'] = 25</code></li>
+  <li><strong>รอบที่ 3 <code>('A', 30)</code>:</strong> มีคีย์ <code>'A'</code> อยู่แล้วใน dict (ค่าปัจจุบันคือ <code>15</code>) → <code>res.get('A', 5)</code> จะคืนค่าจริง <code>15</code> ออกมา (ไม่ได้ใช้ default 5) → บวก 30 ได้ <code>45</code> บันทึก <code>res['A'] = 45</code></li>
+  <li><strong>รอบที่ 4 <code>('C', 40)</code>:</strong> ยังไม่มีคีย์ <code>'C'</code> → คืนค่า default คือ <code>5</code> → บวก 40 ได้ <code>45</code> บันทึก <code>res['C'] = 45</code></li>
 </ol>
-<p>ผลลัพธ์สุดท้าย: <code>{'A': 45, 'B': 25, 'C': 45}</code> (กับดัก: ตรวจสอบการคิดเลข A คือ 45 ไม่ใช่ 50 ดังนั้นคำตอบที่ถูกต้องคือข้อ B หรือ C? ในโจทย์ระบุว่า A=15+30=45, B=25, C=45 ซึ่งตรงกับช้อยส์ B แต่เฉลยตั้งต้นระบุข้อ C เนื่องจากหากคิดรอบ 3 ผิด หรือพิมพ์ผิด ในโจทย์ที่ให้มา ตัวเลือก B คือ <code>{'A': 45, 'B': 25, 'C': 45}</code> และเฉลยต้นฉบับของผู้ใช้ระบุ 'ข้อ 6. ตอบ C' โดยในเฉลยเขียนว่า: <em>รอบ 3 มี A อยู่แล้ว (15) -> ได้ 15+30=45</em> ซึ่งตรงกับตัวเลือก B แต่เขียนหัวข้อว่าตอบ C)</p>
-<p><em>หมายเหตุ:</em> เพื่อความถูกต้องแม่นยำตามการรันจริงของ Python ค่าที่คำนวณได้จริงคือ <code>{'A': 45, 'B': 25, 'C': 45}</code></p>
+<p><strong>สรุปผลลัพธ์:</strong> <code>{'A': 45, 'B': 25, 'C': 45}</code> ซึ่งตรงกับ <strong>ตัวเลือก B</strong> อย่างถูกต้อง 100%</p>
+<p><em>(จุดระวัง/กับดัก):</em> บางคนเผลอนึกว่ารอบที่ 3 นำ default 5 มาบวก 15 แล้วบวก 30 จนได้ 50 (ตัวเลือก C) ซึ่งผิด เพราะเมธอด <code>.get()</code> จะใช้ค่า default เฉพาะตอนที่คีย์นั้นยังไม่มีอยู่ใน dictionary เท่านั้น!</p>
         `
       },
       {
