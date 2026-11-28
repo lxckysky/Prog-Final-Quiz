@@ -699,9 +699,37 @@
     }
     .grid-cells-container {
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 6px;
       margin-bottom: 16px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .grid-cat-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .grid-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .grid-cat-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-cat-stat {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-code);
     }
     .q-grid {
       display: grid;
@@ -961,10 +989,8 @@
           <span>*แตะที่หมายเลขข้อเพื่อกระโดดไปยังข้อนั้น</span>
         </div>
       </div>
-      <div class="grid-cells-container">
-        <div class="q-grid" id="q-grid-board">
-          <!-- Injected by script -->
-        </div>
+      <div class="grid-cells-container" id="q-grid-board">
+        <!-- Injected by script: grouped by category -->
       </div>
       <div style="display:flex; justify-content:flex-end;">
         <button class="btn-action" type="button" onclick="closeGridModal()">ปิดหน้าต่าง</button>
@@ -3763,28 +3789,70 @@ print(ans[1][0])`,
       }
     }
 
-    // ─── Question Grid & Jump Palette ───
+    // ─── Question Grid & Jump Palette (Grouped by Category) ───
     function openGridModal() {
       const board = document.getElementById('q-grid-board');
       board.innerHTML = '';
 
-      QUIZ_DATA.forEach(q => {
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'q-grid-cell';
-        cell.textContent = q.id;
+      const cats = [
+        { key: 'tuple_dict', label: 'หมวดที่ 1: Tuple & Dictionary' },
+        { key: 'oop', label: 'หมวดที่ 2: Object-Oriented Programming (OOP)' },
+        { key: 'pygame', label: 'หมวดที่ 3: Pygame' },
+        { key: 'ai', label: 'หมวดที่ 4: ปัญญาประดิษฐ์และจริยธรรม AI' }
+      ];
 
-        const ans = quizState.answers[q.id];
-        if (ans) {
-          cell.classList.add(ans.isCorrect ? 'cell-correct' : 'cell-wrong');
-          cell.title = `ข้อที่ ${q.id}: ${ans.isCorrect ? 'ตอบถูก' : 'ตอบผิด'}`;
-        } else {
-          cell.classList.add('cell-pending');
-          cell.title = `ข้อที่ ${q.id}: ยังไม่ได้ทำ`;
-        }
+      cats.forEach(c => {
+        const catQuestions = QUIZ_DATA.filter(q => q.cat === c.key);
+        if (catQuestions.length === 0) return;
 
-        cell.onclick = () => jumpToQuestion(q.id, q.cat);
-        board.appendChild(cell);
+        let answeredInCat = 0;
+        let correctInCat = 0;
+        catQuestions.forEach(q => {
+          if (quizState.answers[q.id]) {
+            answeredInCat++;
+            if (quizState.answers[q.id].isCorrect) correctInCat++;
+          }
+        });
+
+        const groupDiv = document.createElement('div');
+        groupDiv.className = 'grid-cat-group';
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'grid-cat-header';
+        headerDiv.innerHTML = `
+          <div class="grid-cat-title">
+            <span>${c.label}</span>
+          </div>
+          <div class="grid-cat-stat">
+            ทำแล้ว ${answeredInCat}/${catQuestions.length} (ถูก ${correctInCat})
+          </div>
+        `;
+        groupDiv.appendChild(headerDiv);
+
+        const gridDiv = document.createElement('div');
+        gridDiv.className = 'q-grid';
+
+        catQuestions.forEach(q => {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'q-grid-cell';
+          cell.textContent = q.id;
+
+          const ans = quizState.answers[q.id];
+          if (ans) {
+            cell.classList.add(ans.isCorrect ? 'cell-correct' : 'cell-wrong');
+            cell.title = `ข้อที่ ${q.id}: ${ans.isCorrect ? 'ตอบถูก' : 'ตอบผิด'}`;
+          } else {
+            cell.classList.add('cell-pending');
+            cell.title = `ข้อที่ ${q.id}: ยังไม่ได้ทำ`;
+          }
+
+          cell.onclick = () => jumpToQuestion(q.id, q.cat);
+          gridDiv.appendChild(cell);
+        });
+
+        groupDiv.appendChild(gridDiv);
+        board.appendChild(groupDiv);
       });
 
       document.getElementById('modal-grid').classList.add('open');
